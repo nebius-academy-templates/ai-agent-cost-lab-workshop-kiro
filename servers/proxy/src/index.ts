@@ -46,7 +46,18 @@ function upstream(target: string): Promise<Client> {
 // (e.g. "customfield_*"). Remove only what the fix never needs: if the quality gate starts failing,
 // you removed too much.
 const DROP_FIELDS = new Set<string>([
-  // TODO: add the field names you found in round 1, e.g. "metadata",
+  // Jira: change history, rendered duplicates, schema, attachments, worklogs, avatars, custom fields.
+  "changelog", "renderedFields", "names", "schema", "attachment", "worklog", "updateAuthor", "avatarUrls", "customfield_*",
+  // Confluence: body duplicate and page tree.
+  "bodyStorage", "ancestors", "children", "history",
+  // Sentry: breadcrumbs and request context.
+  "breadcrumbs", "contexts", "request", "sdk", "preContext", "postContext", "vars",
+  // TestRail and GitHub: status history, check runs.
+  "status_history", "check_runs",
+  // Metadata block added to most responses.
+  "metadata", "createdBy", "createdAt", "lastReviewedBy", "lastReviewedAt", "reviewIntervalDays",
+  "ownerTeam", "stakeholderTeams", "correlationId", "auditTrailUrl", "viewCount", "uniqueViewers",
+  "contributors", "watchers", "searchMetadata",
 ]);
 
 const dropped = (key: string): boolean =>
