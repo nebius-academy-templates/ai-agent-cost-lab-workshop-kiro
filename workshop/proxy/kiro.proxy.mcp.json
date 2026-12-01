@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "jira": { "url": "http://localhost:9100/mcp?target=jira" },
+    "github": { "url": "http://localhost:9100/mcp?target=github" },
+    "confluence": { "url": "http://localhost:9100/mcp?target=confluence" },
+    "sentry": { "url": "http://localhost:9100/mcp?target=sentry" },
+    "testrail": { "url": "http://localhost:9100/mcp?target=testrail" }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "_comment": "Round 4 reference answer, merged into apps/angular-demo/.kiro/settings/mcp.json by `npm run tools:solution`. The JIRA-0321 fix needs the ticket and the resources it links (Confluence contract, Sentry event, TestRail cases); it never searches, never needs past test results, and never commits.",
+  "disabled": ["github"],
+  "disabledTools": {
+    "jira": ["jira_search_issues"],
+    "confluence": ["confluence_search"],
+    "sentry": ["sentry_list_issues"],
+    "testrail": ["testrail_get_results"]
+  }
+}

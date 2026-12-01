@@ -1,0 +1,58 @@
+{
+  "name": "token-efficient-agent-workshop",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Workshop: measure and reduce the cost of a real coding agent solving a frontend task.",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "start": "npm start --workspace @workshop/angular-demo",
+    "build": "npm run build --workspace @workshop/angular-demo",
+    "proxy:setup": "tsx workshop/cli/proxy.ts setup",
+    "proxy:direct": "tsx workshop/cli/proxy.ts direct",
+    "proxy:solution": "tsx workshop/cli/proxy.ts solution",
+    "proxy:reset": "tsx workshop/cli/proxy.ts reset",
+    "proxy:rebuild": "docker compose up -d --build proxy",
+    "agents:solution": "node -e \"require('node:fs').copyFileSync('workshop/reference/AGENTS.optimized.md', 'apps/angular-demo/AGENTS.md'); console.log('✅ Optimized AGENTS.md applied. Now: npm run kiro:run')\"",
+    "agents:reset": "git checkout apps/angular-demo/AGENTS.md && echo \"✅ AGENTS.md restored to bloated baseline\"",
+    "kiro:run": "tsx e2e/workshop-runner.ts run4 --headless",
+    "kiro:run:ide": "tsx e2e/workshop-runner.ts run4 --ide",
+    "kiro:inspect": "tsx workshop/cli/kiro-inspect.ts",
+    "kiro:summary": "tsx workshop/cli/kiro-summary.ts",
+    "kiro:models": "tsx workshop/cli/kiro-levers.ts kiro:models",
+    "kiro:toolsearch": "tsx workshop/cli/kiro-levers.ts kiro:toolsearch",
+    "agents:template": "tsx workshop/cli/kiro-levers.ts agents:template",
+    "steering:solution": "tsx workshop/cli/kiro-levers.ts steering:solution",
+    "steering:reset": "tsx workshop/cli/kiro-levers.ts steering:reset",
+    "tools:solution": "tsx workshop/cli/kiro-levers.ts tools:solution",
+    "tools:reset": "tsx workshop/cli/kiro-levers.ts tools:reset",
+    "subagent:solution": "tsx workshop/cli/kiro-levers.ts subagent:solution",
+    "subagent:reset": "tsx workshop/cli/kiro-levers.ts subagent:reset",
+    "workshop:doctor": "tsx workshop/facilitator/doctor.ts",
+    "gate": "jest --config workshop/checkpoints/catalog-pagination/jest.reference.config.cjs && tsc -p apps/angular-demo/tsconfig.app.json --noEmit && eslint apps/angular-demo/src",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test:usage": "tsx --test e2e/usage.test.ts e2e/git-guard.test.ts e2e/stream-log.test.ts",
+    "test": "npm test --workspaces --if-present",
+    "task": "tsx workshop/cli/task.ts",
+    "setup": "tsx workshop/cli/setup.ts",
+    "setup:docker": "docker compose up -d --wait",
+    "setup:docker-cleanup": "docker compose down",
+    "cleanup": "npm run setup:docker-cleanup && echo \"\\n✅ Workshop cleanup complete.\"",
+    "restore": "tsx workshop/cli/restore.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.4",
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "@types/node": "^20.19.0",
+    "eslint": "^9.39.4",
+    "tsx": "^4.19.0",
+    "typescript": "~5.6.3",
+    "typescript-eslint": "^8.62.0",
+    "zod": "^4.4.3"
+  }
+}

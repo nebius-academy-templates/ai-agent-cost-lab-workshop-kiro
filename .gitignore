@@ -1,0 +1,18 @@
+node_modules/
+dist/
+coverage/
+.angular/
+*.log
+*.tsbuildinfo
+.DS_Store
+
+# Workshop local outputs (gate results, token snapshots)
+.workshop/
+
+# Local measurement records
+.measurements/
+
+# Local credentials / config
+.env
+.env.local
+
